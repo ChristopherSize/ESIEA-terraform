@@ -1,28 +1,28 @@
 terraform { # La balise terraform contient toutes les configurations et #les providers utilisé pour orchestrer notre infrastructure
-# Un provider c'est un plugin que terraform pour créer et gérer les #resources
+  # Un provider c'est un plugin que terraform pour créer et gérer les #resources
   required_providers {
-    google = { # Ici nous avons la balise du provider
+    google = {                     # Ici nous avons la balise du provider
       source  = "hashicorp/google" # La clé source contient le lien où #terraform ira télécharger le provider
-      version = "6.8.0" # Nous permet de définir la version du provider
+      version = "6.8.0"            # Nous permet de définir la version du provider
     }
   }
 }
 
-provider "google" { # Ce block nous permet de paramêtrer le provider #sélectionné
+provider "google" {                    # Ce block nous permet de paramêtrer le provider #sélectionné
   project = "logical-zephyr-475315-g7" #L'identifiant du projet dans GCP
-  region  = "us-central1"#La region où les resources seront déployé
-  zone    = "us-central1-c"#La zone dans la quelle les resources seront #déployé
+  region  = "us-central1"              #La region où les resources seront déployé
+  zone    = "us-central1-c"            #La zone dans la quelle les resources seront #déployé
 }
 
 resource "google_compute_network" "vpc_network" { #Le block resource #nous permet de définir les resource qu'on souhaite déployé
-#La première chaine c'est le type de la resource
-#La deuxième chaine c'est le nom de la resource
+  #La première chaine c'est le type de la resource
+  #La deuxième chaine c'est le nom de la resource
   name = "lab-terraform-network"
 }
 
 resource "google_compute_instance" "vm_instance" {
   name         = "terraform-instance-load-balancer" # Le nom de la #machine virtuelle
-  machine_type = "e2-micro" #A travers cette commande on défini la ram #et la CPU de notre VM
+  machine_type = "e2-micro"                         #A travers cette commande on défini la ram #et la CPU de notre VM
 
   boot_disk { # Block pour définir l'OS et le disc qu'on souhaite utilisé
     initialize_params {
