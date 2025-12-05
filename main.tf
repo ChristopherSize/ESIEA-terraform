@@ -14,13 +14,13 @@ provider "google" {                    # Ce block nous permet de paramêtrer le 
   zone    = "us-central1-c"            #La zone dans la quelle les resources seront #déployé
 }
 
-resource "google_compute_network" "vpc_network" { #Le block resource #nous permet de définir les resource qu'on souhaite déployé
+resource "google_compute_network" "vpc_network_new" { #Le block resource #nous permet de définir les resource qu'on souhaite déployé
   #La première chaine c'est le type de la resource
   #La deuxième chaine c'est le nom de la resource
   name = "lab-terraform-network"
 }
 
-resource "google_compute_instance" "vm_instance" {
+resource "google_compute_instance" "vm_instance1" {
   name         = "terraform-instance-load-balancer" # Le nom de la #machine virtuelle
   machine_type = "e2-micro"                         #A travers cette commande on défini la ram #et la CPU de notre VM
 
@@ -32,12 +32,12 @@ resource "google_compute_instance" "vm_instance" {
   }
 
   network_interface { # Avec ce block on spécifie le réseau dans le quel #on créera notre VM
-    network = google_compute_network.vpc_network.name
+    network = google_compute_network.vpc_network_new.name
     access_config {
     }
   }
 }
-resource "google_compute_instance" "vm_instance" {
+resource "google_compute_instance" "vm_instance2" {
   name         = "terraform-instance-app1"
   machine_type = "e2-micro"
 
@@ -49,12 +49,12 @@ resource "google_compute_instance" "vm_instance" {
   }
 
   network_interface {
-    network = google_compute_network.vpc_network.name
+    network = google_compute_network.vpc_network_new.name
     access_config {
     }
   }
 }
-resource "google_compute_instance" "vm_instance" {
+resource "google_compute_instance" "vm_instance3" {
   name         = "terraform-instance-app2"
   machine_type = "e2-micro"
 
@@ -66,15 +66,15 @@ resource "google_compute_instance" "vm_instance" {
   }
 
   network_interface {
-    network = google_compute_network.vpc_network.name
+    network = google_compute_network.vpc_network_new.name
     access_config {
     }
   }
 }
 
-resource "google_compute_firewall" "vpc_network" { # Avec ce block on définit les régle du pare feu de notre réseau
+resource "google_compute_firewall" "vpc_network_new" { # Avec ce block on définit les régle du pare feu de notre réseau
   name    = "rules-firewall-lab"
-  network = google_compute_network.vpc_network.name
+  network = google_compute_network.vpc_network_new.name
 
   allow {
     protocol = "icmp"
